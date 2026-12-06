@@ -8,6 +8,10 @@
   @apply flex justify-center;
 }
 
+@utility flex-center-vertical{
+  @apply flex items-center
+}
+
 html{
   font-size: 62.5%;
 }
