@@ -1,9 +1,18 @@
-import React from 'react'
+import React from "react";
+import { type ToDo } from "../types/todo";
 
-const Todo = () => {
+type ToDoProps = {
+  todos: ToDo[];
+};
+
+const Todo = ({ todos }: ToDoProps) => {
   return (
-    <div>Todo</div>
-  )
-}
+    <div>
+      {todos.map((todo) => (
+        <div key={todo.id}>{todo.todo}</div>
+      ))}
+    </div>
+  );
+};
 
-export default Todo
+export default Todo;
