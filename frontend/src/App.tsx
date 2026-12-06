@@ -3,8 +3,6 @@ import Form from "./components/Form/Form";
 import Todo from "./components/Todo/Todo";
 import { type ToDo } from "./components/types/todo";
 
-
-
 const App = () => {
   const toDos = [
     {
@@ -17,8 +15,8 @@ const App = () => {
 
   return (
     <div className="min-h-screen flex-center-horizontal">
-      <Todo todos={todos}/>
-      <Form todos={todos} />
+      <Todo todos={todos}  />
+      <Form todos={todos} setToDos={setToDos}/>
     </div>
   );
 };

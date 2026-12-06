@@ -4,15 +4,22 @@ import { type ToDo } from "../types/todo";
 
 type FormProps = {
   todos: ToDo[];
+  setToDos: React.Dispatch<React.SetStateAction<ToDo[]>>;
 };
 
-const Form = ({ todos }: FormProps) => {
+const Form = ({ todos, setToDos }: FormProps) => {
   const [showInput, setShowInput] = useState(false);
+  const [task, setTask] = useState<string>("");
   const handleAddToDo = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     setShowInput(!showInput);
     if (showInput) {
-      console.log(todos);
+      const newInput = {
+        id: todos.length + 1,
+        todo: task.trim(),
+      };
+      setToDos([...todos, newInput]);
+      setTask("")
     }
   };
 
@@ -24,6 +31,8 @@ const Form = ({ todos }: FormProps) => {
           placeholder="Enter Task ..."
           type="text"
           name="text"
+          value={task}
+          onChange={(e) => setTask(e.target.value)}
         />
       )}
 
