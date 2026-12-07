@@ -7,9 +7,22 @@ import { type ToDo } from "../types/todo";
 type ToDoProps = {
   todos: ToDo[];
   setToDos: Dispatch<SetStateAction<ToDo[]>>;
+  showInput: boolean;
+  setShowInput: Dispatch<SetStateAction<boolean>>;
+  task: string;
+  setTask: Dispatch<SetStateAction<string>>;
+  setEditID: Dispatch<SetStateAction<number | null>>;
 };
 
-const Todo = ({ todos, setToDos }: ToDoProps) => {
+const Todo = ({
+  task,
+  setTask,
+  todos,
+  setToDos,
+  showInput,
+  setShowInput,
+  setEditID,
+}: ToDoProps) => {
   const handleCompleted = (id: number) => {
     setToDos((prev) =>
       prev.map((todo) =>
@@ -20,7 +33,17 @@ const Todo = ({ todos, setToDos }: ToDoProps) => {
 
   const handleDelete = (id: number) => {
     const uncompletedTask = todos.filter((todo) => todo.id !== id);
+    if (!uncompletedTask) return;
     setToDos(uncompletedTask);
+  };
+
+  const updateTask = (id: number) => {
+    if (!showInput) setShowInput(true);
+
+    const taskToUpdate = todos.find((task) => task.id === id);
+    if (!taskToUpdate) return;
+    setTask(taskToUpdate.todo);
+    setEditID(id);
   };
 
   return (
@@ -46,7 +69,7 @@ const Todo = ({ todos, setToDos }: ToDoProps) => {
             </div>
 
             <div className="flex-center-vertical space-x-4">
-              <button type="button">
+              <button type="button" onClick={() => updateTask(todo.id)}>
                 <FaPencil className="text-2xl text-slate-400" />
               </button>
 

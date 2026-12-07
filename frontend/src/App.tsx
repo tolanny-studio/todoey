@@ -11,11 +11,31 @@ const App = () => {
       completed: false,
     },
   ]);
+  const [showInput, setShowInput] = useState(false);
+  const [task, setTask] = useState<string>("");
+  const [editID, setEditID] = useState<number | null>(null);
 
   return (
     <div className="min-h-screen flex-center-horizontal">
-      <Todo todos={todos} setToDos={setToDos} />
-      <Form todos={todos} setToDos={setToDos} />
+      <Todo
+        todos={todos}
+        setToDos={setToDos}
+        showInput={showInput}
+        setShowInput={setShowInput}
+        task={task}
+        setTask={setTask}
+        setEditID={setEditID}
+      />
+      <Form
+        todos={todos}
+        setToDos={setToDos}
+        showInput={showInput}
+        setShowInput={setShowInput}
+        task={task}
+        setTask={setTask}
+        editID={editID}
+        setEditID={setEditID}
+      />
     </div>
   );
 };
