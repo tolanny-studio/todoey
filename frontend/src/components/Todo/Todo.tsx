@@ -10,15 +10,17 @@ type ToDoProps = {
 };
 
 const Todo = ({ todos, setToDos }: ToDoProps) => {
-
-  const handleDone = (id: number) => {
+  const handleCompleted = (id: number) => {
     setToDos((prev) =>
       prev.map((todo) =>
-        todo.id === id
-          ? { ...todo, completed: !todo.completed }
-          : todo
-      )
+        todo.id === id ? { ...todo, completed: !todo.completed } : todo,
+      ),
     );
+  };
+
+  const handleDelete = (id: number) => {
+    const uncompletedTask = todos.filter((todo) => todo.id !== id);
+    setToDos(uncompletedTask);
   };
 
   return (
@@ -31,7 +33,7 @@ const Todo = ({ todos, setToDos }: ToDoProps) => {
                 type="checkbox"
                 className="accent-primary-purple w-6"
                 checked={todo.completed}
-                onChange={() => handleDone(todo.id)}
+                onChange={() => handleCompleted(todo.id)}
               />
 
               <span
@@ -48,7 +50,7 @@ const Todo = ({ todos, setToDos }: ToDoProps) => {
                 <FaPencil className="text-2xl text-slate-400" />
               </button>
 
-              <button type="button">
+              <button type="button" onClick={() => handleDelete(todo.id)}>
                 <MdDeleteForever className="text-2xl text-rose-700" />
               </button>
             </div>
