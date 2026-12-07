@@ -1,26 +1,42 @@
-import React, { useState, type MouseEvent } from "react";
+import { useState, type Dispatch, type SetStateAction } from "react";
 import { IoAddCircle } from "react-icons/io5";
 import { type ToDo } from "../types/todo";
 
 type FormProps = {
   todos: ToDo[];
-  setToDos: React.Dispatch<React.SetStateAction<ToDo[]>>;
+  setToDos: Dispatch<SetStateAction<ToDo[]>>;
 };
 
-const Form = ({ todos, setToDos }: FormProps) => {
+const Form = ({ setToDos }: FormProps) => {
   const [showInput, setShowInput] = useState(false);
   const [task, setTask] = useState<string>("");
+
   const handleAddToDo = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
-    setShowInput(!showInput);
-    if (showInput) {
-      const newInput = {
-        id: todos.length + 1,
-        todo: task.trim(),
-      };
-      setToDos([...todos, newInput]);
-      setTask("")
+
+    if (!showInput) {
+      setShowInput(true);
+      return;
     }
+
+    const trimmedTask = task.trim();
+
+    if (!trimmedTask) return;
+
+    setToDos((prev) => {
+      const newId = Math.max(0, ...prev.map((todo) => todo.id)) + 1;
+
+      const newInput: ToDo = {
+        id: newId,
+        todo: trimmedTask,
+        completed: false,
+      };
+
+      return [...prev, newInput];
+    });
+
+    setTask("");
+    setShowInput(false);
   };
 
   return (
@@ -36,7 +52,11 @@ const Form = ({ todos, setToDos }: FormProps) => {
         />
       )}
 
-      <button onClick={handleAddToDo} className="text-primary-purple text-4xl">
+      <button
+        type="button"
+        onClick={handleAddToDo}
+        className="text-primary-purple text-4xl"
+      >
         <IoAddCircle />
       </button>
     </form>

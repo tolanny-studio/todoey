@@ -4,19 +4,18 @@ import Todo from "./components/Todo/Todo";
 import { type ToDo } from "./components/types/todo";
 
 const App = () => {
-  const toDos = [
+  const [todos, setToDos] = useState<ToDo[]>([
     {
       id: 1,
       todo: "Walk the ram",
+      completed: false,
     },
-  ];
-
-  const [todos, setToDos] = useState<ToDo[]>(toDos);
+  ]);
 
   return (
     <div className="min-h-screen flex-center-horizontal">
-      <Todo todos={todos}  />
-      <Form todos={todos} setToDos={setToDos}/>
+      <Todo todos={todos} setToDos={setToDos} />
+      <Form todos={todos} setToDos={setToDos} />
     </div>
   );
 };

@@ -1,4 +1,4 @@
-import React from "react";
+import { type Dispatch, type SetStateAction } from "react";
 
 import { FaPencil } from "react-icons/fa6";
 import { MdDeleteForever } from "react-icons/md";
@@ -6,9 +6,21 @@ import { type ToDo } from "../types/todo";
 
 type ToDoProps = {
   todos: ToDo[];
+  setToDos: Dispatch<SetStateAction<ToDo[]>>;
 };
 
-const Todo = ({ todos }: ToDoProps) => {
+const Todo = ({ todos, setToDos }: ToDoProps) => {
+
+  const handleDone = (id: number) => {
+    setToDos((prev) =>
+      prev.map((todo) =>
+        todo.id === id
+          ? { ...todo, completed: !todo.completed }
+          : todo
+      )
+    );
+  };
+
   return (
     <div className="w-[80%]">
       {todos.map((todo) => (
@@ -17,24 +29,30 @@ const Todo = ({ todos }: ToDoProps) => {
             <div className="flex-center-horizontal">
               <input
                 type="checkbox"
-                name=""
-                id=""
-                className="accent-primary-purple  w-6"
+                className="accent-primary-purple w-6"
+                checked={todo.completed}
+                onChange={() => handleDone(todo.id)}
               />
-              <span className="text-2xl pl-2">{todo.todo}</span>
+
+              <span
+                className={`text-2xl pl-2 ${
+                  todo.completed ? "line-through" : ""
+                }`}
+              >
+                {todo.todo}
+              </span>
             </div>
 
             <div className="flex-center-vertical space-x-4">
-              <button className="">
-                <FaPencil className="text-2xl text-slate-400"/>
+              <button type="button">
+                <FaPencil className="text-2xl text-slate-400" />
               </button>
-              <button>
-                <MdDeleteForever className="text-2xl text-rose-700"/>
+
+              <button type="button">
+                <MdDeleteForever className="text-2xl text-rose-700" />
               </button>
             </div>
           </div>
-
-          {/* <div className="w-[80%] h-[.1rem] bg-slate-400"></div> */}
         </div>
       ))}
     </div>
